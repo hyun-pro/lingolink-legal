@@ -42,11 +42,13 @@ th { background: rgba(0,0,0,0.04); }
 <h2>1. Information We Collect</h2>
 <table>
 <tr><th>Item</th><th>When</th><th>Required</th></tr>
+<tr><td>User ID</td><td>At sign-up</td><td>Required</td></tr>
 <tr><td>Display name (nickname)</td><td>At sign-up</td><td>Required</td></tr>
 <tr><td>Password (one-way PBKDF2 hash)</td><td>At sign-up</td><td>Required</td></tr>
 <tr><td>Country code · phone number</td><td>At sign-up</td><td>Optional</td></tr>
 <tr><td>Email address (for email verification)</td><td>At sign-up, or when you add one in the app</td><td>Optional</td></tr>
 <tr><td>Date of birth</td><td>At sign-up</td><td>Optional</td></tr>
+<tr><td>Marketing information consent</td><td>At sign-up</td><td>Optional</td></tr>
 <tr><td>Native language</td><td>At sign-up</td><td>Required</td></tr>
 <tr><td>Profile photo</td><td>When you upload one</td><td>Optional</td></tr>
 <tr><td>Status message</td><td>When you enter one</td><td>Optional</td></tr>
@@ -71,7 +73,7 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>2. How We Use Your Information</h2>
 <ul>
-<li><strong>Account authentication</strong>: Verify identity via display name and hashed password</li>
+<li><strong>Account authentication</strong>: Verify identity via user ID and hashed password</li>
 <li><strong>Message delivery & translation</strong>: Automatically translate your message into the recipient's native language (KO / VI / EN / JA)</li>
 <li><strong>Voice messages</strong>: Synthesize translated text in your learned voice for a natural interpretation experience</li>
 <li><strong>Push notifications</strong>: Notify you of new messages</li>
@@ -81,7 +83,7 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>3. Data Retention</h2>
 <ul>
-<li>Account information: Retained until you delete your account. When you delete it, the account is deactivated immediately, and after 30 days your account information, friend connections, and the messages you sent are deleted from our server. If you sign in with the same ID and password within those 30 days, the account is restored. Backup copies are erased within 9 days after that.</li>
+<li>Account information: Retained until you delete your account. When you delete it, the account is deactivated immediately, and after 30 days your account information, friend connections, and the messages you sent are deleted from our server. If you sign in with the same user ID and password within those 30 days, the account is restored. Backup copies are erased within 9 days after that.</li>
 <li>Messages: Retained until you delete them yourself, or until 30 days after you delete your account</li>
 <li>Voice message recordings and photos attached to chats: Stored as files on our server so that the recipient can receive them</li>
 <li>Synthesized speech that reads translations aloud (mp3): Stored only on your device; server stores only the voice identifier</li>
@@ -201,7 +203,7 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>15. Policy Changes</h2>
 <p>When this policy is revised, we will notify you in-app or on this page. For material changes, we will obtain your explicit consent again.</p>
-<p>Changed on December 31, 2026: We added the email address and date of birth (both optional), the country you connect from, app and operating system information, and error reports to the information we collect. We corrected the retention period after account deletion (30 days), the information that is not erased automatically, the server storage of voice messages, and how long access records are kept. We added Resend, Fly.io, Google Firebase, and device speech recognition to the list of processors. These changes describe existing practices accurately; we are not collecting any new information.</p>
+<p>Changed on December 31, 2026: We added the user ID, the email address, date of birth, and marketing information consent (all three optional), the country you connect from, app and operating system information, and error reports to the information we collect. We corrected the retention period after account deletion (30 days), the information that is not erased automatically, the server storage of voice messages, and how long access records are kept. We added Resend, Fly.io, Google Firebase, and device speech recognition to the list of processors. These changes describe existing practices accurately; we are not collecting any new information.</p>
 
 <h2>16. Contact</h2>
 <ul>
