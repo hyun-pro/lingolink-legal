@@ -35,7 +35,7 @@ th { background: rgba(0,0,0,0.04); }
 <p class="nav"><a href="./">← 언어 선택</a> <a href="./privacy-vi.html">🇻🇳 VI</a> <a href="./privacy-en.html">🇺🇸 EN</a> <a href="./privacy-ja.html">🇯🇵 JA</a></p>
 
 <h1>LingoLink 개인정보 처리방침</h1>
-<p class="meta">최종 업데이트: 2026년 5월 24일 · 시행일: 2026년 5월 24일</p>
+<p class="meta">최종 업데이트: 2026년 12월 31일 · 시행일: 2026년 12월 31일</p>
 
 <p>LingoLink(이하 "본 앱")는 사용자의 개인정보를 소중히 다룹니다. 본 방침은 본 앱이 어떤 정보를 수집·이용·보관·전송·삭제하는지 투명하게 설명합니다.</p>
 
@@ -45,6 +45,8 @@ th { background: rgba(0,0,0,0.04); }
 <tr><td>표시 이름(닉네임)</td><td>회원가입 시</td><td>필수</td></tr>
 <tr><td>비밀번호(단방향 해시: PBKDF2)</td><td>회원가입 시</td><td>필수</td></tr>
 <tr><td>국가 코드·전화번호</td><td>회원가입 시</td><td>선택</td></tr>
+<tr><td>이메일 주소(이메일 인증용)</td><td>회원가입 시 또는 앱에서 등록 시</td><td>선택</td></tr>
+<tr><td>생년월일</td><td>회원가입 시</td><td>선택</td></tr>
 <tr><td>모국어 설정</td><td>회원가입 시</td><td>필수</td></tr>
 <tr><td>프로필 사진</td><td>사용자가 직접 업로드 시</td><td>선택</td></tr>
 <tr><td>상태 메시지</td><td>사용자가 직접 입력 시</td><td>선택</td></tr>
@@ -92,6 +94,7 @@ th { background: rgba(0,0,0,0.04); }
 <tr><td>ElevenLabs, Inc. (미국)</td><td>음성 합성 및 음성 클로닝</td><td>학습용 음성 샘플 + TTS 요청 텍스트</td></tr>
 <tr><td>Cloudflare, Inc. (미국)</td><td>백엔드 인프라, 데이터베이스(D1), 파일 저장(R2)</td><td>회원 정보, 메시지, 첨부 이미지</td></tr>
 <tr><td>Expo (650 Industries, Inc.) / Google FCM / Apple APNs</td><td>푸시 알림 중계</td><td>푸시 토큰, 알림 메시지 헤더</td></tr>
+<tr><td>Resend (Plus Five Five, Inc., 미국)</td><td>이메일 인증 코드 발송</td><td>이메일 주소, 인증 코드</td></tr>
 <tr><td>Google LLC</td><td>Android 빌드 배포 및 분석(Play Store)</td><td>Play Store 표준 데이터</td></tr>
 </table>
 
@@ -132,16 +135,16 @@ th { background: rgba(0,0,0,0.04); }
 <h2>9. 국경 간 데이터 이전 (Cross-border Data Transfer)</h2>
 <p>본 앱의 처리자들은 모두 미국에 본사를 둔 사업자입니다. 따라서 사용자의 개인정보 일부는 처리 과정에서 미국으로 이전될 수 있습니다.</p>
 <ul>
-<li><strong>이전 대상</strong>: 메시지 텍스트(Anthropic), 음성 샘플·voice_id(ElevenLabs), 회원 정보·메시지·이미지(Cloudflare), 푸시 토큰(Expo/Google/Apple)</li>
+<li><strong>이전 대상</strong>: 메시지 텍스트(Anthropic), 음성 샘플·voice_id(ElevenLabs), 회원 정보·메시지·이미지(Cloudflare), 푸시 토큰(Expo/Google/Apple), 이메일 주소(Resend)</li>
 <li><strong>이전 국가</strong>: 미국</li>
 <li><strong>이전 방법</strong>: 암호화된 네트워크(HTTPS/TLS)</li>
-<li><strong>이전 시점</strong>: 사용자가 메시지를 보낼 때·음성 기능을 사용할 때·앱이 회원 정보를 동기화할 때</li>
+<li><strong>이전 시점</strong>: 사용자가 메시지를 보낼 때·음성 기능을 사용할 때·앱이 회원 정보를 동기화할 때·이메일 인증을 요청할 때</li>
 <li><strong>처리자별 보안 조치</strong>:
   <ul>
     <li>Anthropic: API 데이터 무보유(zero-data-retention) 정책. 처리 후 학습·저장 안 함</li>
     <li>ElevenLabs: GDPR 준수, SOC 2 인증</li>
     <li>Cloudflare: ISO 27001·SOC 2·GDPR 준수, EU 표준 계약 조항(SCC) 체결</li>
-    <li>Expo·Google·Apple: 각자의 개인정보 처리방침 및 표준 계약 조항 적용</li>
+    <li>Expo·Google·Apple·Resend: 각자의 개인정보 처리방침 및 표준 계약 조항 적용</li>
   </ul>
 </li>
 <li><strong>법적 근거</strong>: 한국 「개인정보 보호법」 제17조 제3항(국외 이전 동의), GDPR Article 46(적절한 보호조치), 베트남 PDPL 제24조(국경 간 이전 통지)</li>
@@ -187,8 +190,9 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>15. 방침 변경</h2>
 <p>본 방침이 개정되는 경우 앱 내 공지 또는 본 페이지에서 변경 사항을 안내합니다. 중대한 변경 시 사용자의 명시적 동의를 다시 받습니다.</p>
+<p>2026년 12월 31일 변경: 선택으로 받는 이메일 주소와 생년월일을 수집 항목에, 인증 메일 발송을 맡은 Resend를 수탁자 목록에 추가했습니다. 새로 수집하는 정보는 없습니다.</p>
 
-<h2>10. 문의처</h2>
+<h2>16. 문의처</h2>
 <ul>
 <li>이메일: <a href="mailto:zxc647632@gmail.com">zxc647632@gmail.com</a></li>
 <li>앱 패키지: com.lingolink.messenger</li>
