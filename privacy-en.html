@@ -56,6 +56,8 @@ th { background: rgba(0,0,0,0.04); }
 <tr><td>Microphone recordings (voice messages / speech recognition)</td><td>When you use the microphone</td><td>Optional</td></tr>
 <tr><td>Learned voice identifier (ElevenLabs voice_id)</td><td>When you train your own voice</td><td>Optional</td></tr>
 <tr><td>Last-seen timestamp</td><td>On each authenticated request</td><td>Required</td></tr>
+<tr><td>Country you connect from, app and operating system information (User-Agent)</td><td>When you sign up, sign in, or delete your account</td><td>Required</td></tr>
+<tr><td>Error reports (error details, app version, operating system)</td><td>When an error occurs in the app</td><td>Required</td></tr>
 <tr><td>Two-factor secret (TOTP)</td><td>Only when you enable 2FA</td><td>Optional</td></tr>
 </table>
 
@@ -79,10 +81,20 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>3. Data Retention</h2>
 <ul>
-<li>Account information: Retained until you delete your account; all related data is erased immediately upon deletion</li>
-<li>Messages: Retained until you delete them yourself or delete your account</li>
-<li>Audio files (mp3): Stored only on your device; server stores only the voice identifier</li>
-<li>Access logs: Maximum 30 days</li>
+<li>Account information: Retained until you delete your account. When you delete it, the account is deactivated immediately, and after 30 days your account information, friend connections, and the messages you sent are deleted from our server. If you sign in with the same ID and password within those 30 days, the account is restored. Backup copies are erased within 9 days after that.</li>
+<li>Messages: Retained until you delete them yourself, or until 30 days after you delete your account</li>
+<li>Voice message recordings and photos attached to chats: Stored as files on our server so that the recipient can receive them</li>
+<li>Synthesized speech that reads translations aloud (mp3): Stored only on your device; server stores only the voice identifier</li>
+<li>Country, app and operating system information, and last-used time of each signed-in device: Retained until you sign out that device from the device list in the app, or until your account is deleted</li>
+<li>Error reports: Only the 200 most recent reports are kept; the oldest are erased first</li>
+<li>Server operation logs: Maximum 30 days</li>
+</ul>
+<p>The following is not erased automatically, even when you delete a message or your account. To have it deleted, please send a request to the contact email.</p>
+<ul>
+<li>Voice message recordings and photo files attached to chats</li>
+<li>The voice you trained (held by ElevenLabs)</li>
+<li>The phone number you used for verification (held by Google Firebase)</li>
+<li>Sign-up, sign-in, and account deletion records (time, country, app and operating system information): kept to investigate account theft or disputes</li>
 </ul>
 
 <h2>4. Third-Party Processors</h2>
@@ -91,10 +103,13 @@ th { background: rgba(0,0,0,0.04); }
 <table>
 <tr><th>Processor</th><th>Purpose</th><th>Data shared</th></tr>
 <tr><td>Anthropic, PBC (USA)</td><td>Message translation, verification, cultural notes</td><td>Message text + up to 8 recent conversation turns</td></tr>
-<tr><td>ElevenLabs, Inc. (USA)</td><td>Voice synthesis and voice cloning</td><td>Training voice samples + TTS request text</td></tr>
-<tr><td>Cloudflare, Inc. (USA)</td><td>Backend infrastructure, database (D1), file storage (R2)</td><td>Account info, messages, attached images</td></tr>
+<tr><td>Fly.io, Inc. (USA; server located in Japan)</td><td>Relaying translation requests to Anthropic (not stored)</td><td>Message text + up to 8 recent conversation turns</td></tr>
+<tr><td>ElevenLabs, Inc. (USA)</td><td>Voice synthesis, voice cloning, and transcription of voice messages</td><td>Training voice samples + TTS request text + voice message recordings</td></tr>
+<tr><td>Cloudflare, Inc. (USA)</td><td>Backend infrastructure, database (D1), file storage (R2)</td><td>Account info, messages, attached images, voice message recordings</td></tr>
 <tr><td>Expo / Google FCM / Apple APNs</td><td>Push notification relay</td><td>Push token, notification headers</td></tr>
 <tr><td>Resend (Plus Five Five, Inc., USA)</td><td>Sending email verification codes</td><td>Email address, verification code</td></tr>
+<tr><td>Google LLC (Firebase, USA)</td><td>Sending phone verification text messages (Google may store and use the phone number to prevent spam and abuse)</td><td>Phone number, IP address, device information</td></tr>
+<tr><td>Google LLC / Apple Inc. (your device's built-in speech recognition)</td><td>Converting what you dictate into text</td><td>Voice input</td></tr>
 <tr><td>Google LLC</td><td>Android build distribution and analytics (Play Store)</td><td>Play Store standard data</td></tr>
 </table>
 
@@ -102,7 +117,7 @@ th { background: rgba(0,0,0,0.04); }
 <ul>
 <li><strong>Right to access</strong>: View your information</li>
 <li><strong>Right to correct / delete</strong>: Edit directly in app settings, or request via contact email</li>
-<li><strong>Right to stop processing</strong>: Delete account in-app to stop all processing immediately</li>
+<li><strong>Right to stop processing</strong>: Delete your account in the app and it is deactivated immediately. See Section 3 for when your data is deleted.</li>
 <li><strong>Account deletion</strong>: App → Settings → Account → Delete account. Or request via email.</li>
 </ul>
 
@@ -130,14 +145,15 @@ th { background: rgba(0,0,0,0.04); }
 </table>
 
 <h2>9. Cross-border Data Transfer</h2>
-<p>All third-party processors used by the App are headquartered in the United States. Therefore, parts of your personal information may be transferred to the United States during processing.</p>
+<p>All third-party processors used by the App are headquartered in the United States. Therefore, parts of your personal information may be transferred to the United States during processing. The server that relays translation requests (Fly.io) is in Japan, so messages to be translated pass through Japan.</p>
 <ul>
-<li><strong>Data transferred</strong>: Message text (Anthropic), voice samples and voice_id (ElevenLabs), account info, messages, and images (Cloudflare), push tokens (Expo/Google/Apple), email addresses (Resend)</li>
-<li><strong>Recipient country</strong>: United States</li>
+<li><strong>Data transferred</strong>: Message text (Anthropic, Fly.io), voice samples, voice message recordings, and voice_id (ElevenLabs), account info, messages, images, and voice message recordings (Cloudflare), push tokens (Expo/Google/Apple), voice input (Google/Apple), email addresses (Resend), phone numbers (Google)</li>
+<li><strong>Recipient country</strong>: United States, Japan (Fly.io relay server)</li>
 <li><strong>Transfer method</strong>: Encrypted network (HTTPS/TLS)</li>
 <li><strong>Safeguards per processor</strong>:
   <ul>
     <li>Anthropic: API zero-data-retention policy — no learning or storage after processing</li>
+    <li>Fly.io: SOC 2 Type 2 audited; relays translation requests without storing them</li>
     <li>ElevenLabs: GDPR-compliant, SOC 2 certified</li>
     <li>Cloudflare: ISO 27001, SOC 2, GDPR-compliant; EU Standard Contractual Clauses (SCCs) in place</li>
     <li>Expo / Google / Apple / Resend: Each with their own privacy policies and SCCs</li>
@@ -185,7 +201,7 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>15. Policy Changes</h2>
 <p>When this policy is revised, we will notify you in-app or on this page. For material changes, we will obtain your explicit consent again.</p>
-<p>Changed on December 31, 2026: we added the email address and date of birth (both optional) to the information we collect, and Resend, which sends our verification emails, to the list of processors. We are not collecting any new information.</p>
+<p>Changed on December 31, 2026: We added the email address and date of birth (both optional), the country you connect from, app and operating system information, and error reports to the information we collect. We corrected the retention period after account deletion (30 days), the information that is not erased automatically, the server storage of voice messages, and how long access records are kept. We added Resend, Fly.io, Google Firebase, and device speech recognition to the list of processors. These changes describe existing practices accurately; we are not collecting any new information.</p>
 
 <h2>16. Contact</h2>
 <ul>

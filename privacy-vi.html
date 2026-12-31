@@ -56,6 +56,8 @@ th { background: rgba(0,0,0,0.04); }
 <tr><td>Ghi âm micro (tin nhắn thoại / nhận diện giọng nói)</td><td>Khi bạn dùng micro</td><td>Tùy chọn</td></tr>
 <tr><td>ID giọng nói đã học (ElevenLabs voice_id)</td><td>Khi bạn dạy giọng nói của mình</td><td>Tùy chọn</td></tr>
 <tr><td>Thời gian truy cập gần nhất</td><td>Khi gọi API có xác thực</td><td>Bắt buộc</td></tr>
+<tr><td>Quốc gia truy cập, thông tin ứng dụng và hệ điều hành (User-Agent)</td><td>Khi đăng ký, đăng nhập hoặc xóa tài khoản</td><td>Bắt buộc</td></tr>
+<tr><td>Báo cáo lỗi (nội dung lỗi, phiên bản ứng dụng, hệ điều hành)</td><td>Khi ứng dụng gặp lỗi</td><td>Bắt buộc</td></tr>
 <tr><td>Mã bí mật 2FA (TOTP)</td><td>Chỉ khi bạn bật 2FA</td><td>Tùy chọn</td></tr>
 </table>
 
@@ -79,10 +81,20 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>3. Thời gian lưu trữ</h2>
 <ul>
-<li>Thông tin tài khoản: Giữ đến khi bạn xóa tài khoản, sau đó xóa ngay toàn bộ dữ liệu liên quan</li>
-<li>Tin nhắn: Giữ đến khi bạn tự xóa hoặc xóa tài khoản</li>
-<li>Tệp âm thanh (mp3): Chỉ lưu trên thiết bị của bạn, không lưu trên máy chủ (chỉ lưu ID giọng nói)</li>
-<li>Nhật ký truy cập: Tối đa 30 ngày</li>
+<li>Thông tin tài khoản: Giữ đến khi bạn xóa tài khoản. Khi bạn xóa, tài khoản bị vô hiệu hóa ngay, và sau 30 ngày, thông tin tài khoản, quan hệ bạn bè và tin nhắn bạn đã gửi sẽ bị xóa khỏi máy chủ. Nếu bạn đăng nhập lại bằng cùng tên đăng nhập và mật khẩu trong 30 ngày đó, tài khoản sẽ được khôi phục. Bản sao lưu sẽ bị xóa trong vòng tối đa 9 ngày sau đó.</li>
+<li>Tin nhắn: Giữ đến khi bạn tự xóa, hoặc đến hết 30 ngày sau khi bạn xóa tài khoản</li>
+<li>Bản ghi tin nhắn thoại và ảnh đính kèm trong trò chuyện: Được lưu dưới dạng tệp trên máy chủ để người nhận có thể nhận được</li>
+<li>Giọng nói tổng hợp đọc bản dịch (mp3): Chỉ lưu trên thiết bị của bạn, không lưu trên máy chủ (chỉ lưu ID giọng nói)</li>
+<li>Quốc gia truy cập, thông tin ứng dụng và hệ điều hành, thời điểm sử dụng gần nhất của thiết bị đã đăng nhập: Giữ đến khi bạn đăng xuất thiết bị đó trong danh sách thiết bị của ứng dụng, hoặc đến khi tài khoản bị xóa</li>
+<li>Báo cáo lỗi: Chỉ giữ 200 báo cáo gần nhất, báo cáo cũ nhất bị xóa trước</li>
+<li>Nhật ký vận hành máy chủ: Tối đa 30 ngày</li>
+</ul>
+<p>Những thông tin sau không tự động bị xóa khi bạn xóa tin nhắn hoặc tài khoản. Nếu muốn xóa, vui lòng gửi yêu cầu qua email liên hệ.</p>
+<ul>
+<li>Tệp ghi âm tin nhắn thoại và tệp ảnh đính kèm trong trò chuyện</li>
+<li>Giọng nói bạn đã dạy cho ứng dụng (do ElevenLabs lưu giữ)</li>
+<li>Số điện thoại bạn đã dùng để xác minh (do Google Firebase lưu giữ)</li>
+<li>Lịch sử đăng ký, đăng nhập và xóa tài khoản (thời điểm, quốc gia truy cập, thông tin ứng dụng và hệ điều hành): Lưu để kiểm tra khi tài khoản bị chiếm đoạt hoặc có tranh chấp</li>
 </ul>
 
 <h2>4. Chia sẻ với bên thứ ba</h2>
@@ -91,10 +103,13 @@ th { background: rgba(0,0,0,0.04); }
 <table>
 <tr><th>Bên xử lý</th><th>Công việc</th><th>Dữ liệu chuyển</th></tr>
 <tr><td>Anthropic, PBC (Mỹ)</td><td>Dịch / kiểm chứng / ghi chú văn hóa</td><td>Tin nhắn + 8 lượt hội thoại gần nhất</td></tr>
-<tr><td>ElevenLabs, Inc. (Mỹ)</td><td>Tổng hợp giọng nói và nhân bản giọng</td><td>Mẫu giọng để học + văn bản TTS</td></tr>
-<tr><td>Cloudflare, Inc. (Mỹ)</td><td>Hạ tầng backend, cơ sở dữ liệu (D1), lưu trữ tệp (R2)</td><td>Thông tin tài khoản, tin nhắn, ảnh đính kèm</td></tr>
+<tr><td>Fly.io, Inc. (Mỹ, máy chủ đặt tại Nhật Bản)</td><td>Trung chuyển yêu cầu dịch đến Anthropic (không lưu trữ)</td><td>Tin nhắn + 8 lượt hội thoại gần nhất</td></tr>
+<tr><td>ElevenLabs, Inc. (Mỹ)</td><td>Tổng hợp giọng nói, nhân bản giọng, chuyển tin nhắn thoại thành văn bản</td><td>Mẫu giọng để học + văn bản TTS + bản ghi tin nhắn thoại</td></tr>
+<tr><td>Cloudflare, Inc. (Mỹ)</td><td>Hạ tầng backend, cơ sở dữ liệu (D1), lưu trữ tệp (R2)</td><td>Thông tin tài khoản, tin nhắn, ảnh đính kèm, bản ghi tin nhắn thoại</td></tr>
 <tr><td>Expo / Google FCM / Apple APNs</td><td>Trung chuyển thông báo đẩy</td><td>Token push, header thông báo</td></tr>
 <tr><td>Resend (Plus Five Five, Inc., Mỹ)</td><td>Gửi mã xác minh qua email</td><td>Địa chỉ email, mã xác minh</td></tr>
+<tr><td>Google LLC (Firebase, Mỹ)</td><td>Gửi tin nhắn SMS xác minh số điện thoại (Google có thể lưu và sử dụng số điện thoại để ngăn chặn thư rác và hành vi lạm dụng)</td><td>Số điện thoại, địa chỉ IP, thông tin thiết bị</td></tr>
+<tr><td>Google LLC / Apple Inc. (tính năng nhận diện giọng nói có sẵn trên thiết bị)</td><td>Chuyển lời nói bạn nhập vào thành văn bản</td><td>Giọng nói nhập vào</td></tr>
 <tr><td>Google LLC</td><td>Phân phối và phân tích bản dựng Android (Play Store)</td><td>Dữ liệu chuẩn của Play Store</td></tr>
 </table>
 
@@ -102,7 +117,7 @@ th { background: rgba(0,0,0,0.04); }
 <ul>
 <li><strong>Quyền truy cập</strong>: Xem thông tin của mình</li>
 <li><strong>Quyền sửa / xóa</strong>: Sửa trực tiếp trong Cài đặt, hoặc gửi yêu cầu qua email</li>
-<li><strong>Quyền dừng xử lý</strong>: Xóa tài khoản trong ứng dụng → dừng xử lý ngay</li>
+<li><strong>Quyền dừng xử lý</strong>: Xóa tài khoản trong ứng dụng → tài khoản bị vô hiệu hóa ngay. Xem mục 3 để biết thời điểm dữ liệu bị xóa.</li>
 <li><strong>Xóa tài khoản</strong>: Ứng dụng → Cài đặt → Tài khoản → Xóa tài khoản. Hoặc gửi yêu cầu qua email</li>
 </ul>
 
@@ -130,14 +145,15 @@ th { background: rgba(0,0,0,0.04); }
 </table>
 
 <h2>9. Chuyển dữ liệu xuyên biên giới (Cross-border Data Transfer)</h2>
-<p>Các bên xử lý dữ liệu của ứng dụng đều có trụ sở tại Hoa Kỳ. Do đó, một phần thông tin cá nhân của bạn có thể được chuyển sang Hoa Kỳ trong quá trình xử lý.</p>
+<p>Các bên xử lý dữ liệu của ứng dụng đều có trụ sở tại Hoa Kỳ. Do đó, một phần thông tin cá nhân của bạn có thể được chuyển sang Hoa Kỳ trong quá trình xử lý. Máy chủ trung chuyển yêu cầu dịch (Fly.io) đặt tại Nhật Bản, nên tin nhắn cần dịch sẽ đi qua Nhật Bản.</p>
 <ul>
-<li><strong>Dữ liệu chuyển</strong>: Văn bản tin nhắn (Anthropic), mẫu giọng nói·voice_id (ElevenLabs), thông tin tài khoản·tin nhắn·ảnh (Cloudflare), token push (Expo/Google/Apple), địa chỉ email (Resend)</li>
-<li><strong>Quốc gia nhận</strong>: Hoa Kỳ</li>
+<li><strong>Dữ liệu chuyển</strong>: Văn bản tin nhắn (Anthropic, Fly.io), mẫu giọng nói·bản ghi tin nhắn thoại·voice_id (ElevenLabs), thông tin tài khoản·tin nhắn·ảnh·bản ghi tin nhắn thoại (Cloudflare), token push (Expo/Google/Apple), giọng nói nhập vào (Google/Apple), địa chỉ email (Resend), số điện thoại (Google)</li>
+<li><strong>Quốc gia nhận</strong>: Hoa Kỳ, Nhật Bản (máy chủ trung chuyển Fly.io)</li>
 <li><strong>Phương thức chuyển</strong>: Mạng được mã hóa (HTTPS/TLS)</li>
 <li><strong>Biện pháp bảo mật theo từng bên</strong>:
   <ul>
     <li>Anthropic: Chính sách không lưu giữ dữ liệu API (zero-data-retention)</li>
+    <li>Fly.io: Đã được kiểm toán SOC 2 Type 2, chỉ chuyển tiếp yêu cầu dịch và không lưu trữ</li>
     <li>ElevenLabs: Tuân thủ GDPR, chứng nhận SOC 2</li>
     <li>Cloudflare: ISO 27001·SOC 2·tuân thủ GDPR, ký Điều khoản Hợp đồng Tiêu chuẩn EU (SCC)</li>
     <li>Expo·Google·Apple·Resend: Áp dụng chính sách bảo mật và SCC riêng</li>
@@ -184,7 +200,7 @@ th { background: rgba(0,0,0,0.04); }
 
 <h2>15. Thay đổi chính sách</h2>
 <p>Khi chính sách thay đổi, chúng tôi sẽ thông báo trong ứng dụng hoặc trên trang này. Đối với thay đổi quan trọng, chúng tôi sẽ xin lại sự đồng ý của bạn.</p>
-<p>Thay đổi ngày 31/12/2026: bổ sung địa chỉ email và ngày sinh (đều là tùy chọn) vào thông tin thu thập, và Resend, đơn vị gửi email xác minh, vào danh sách bên xử lý. Chúng tôi không thu thập thêm thông tin mới.</p>
+<p>Thay đổi ngày 31/12/2026: Chúng tôi bổ sung vào mục thông tin thu thập: địa chỉ email và ngày sinh (đều là tùy chọn), quốc gia truy cập, thông tin ứng dụng và hệ điều hành, báo cáo lỗi. Chúng tôi sửa lại cho đúng thực tế: thời gian lưu sau khi xóa tài khoản (30 ngày), những thông tin không tự động bị xóa, việc lưu tin nhắn thoại trên máy chủ và thời gian lưu lịch sử truy cập. Danh sách bên xử lý có thêm Resend, Fly.io, Google Firebase và tính năng nhận diện giọng nói của thiết bị. Đây đều là những xử lý vốn đã có, nay được mô tả chính xác; chúng tôi không thu thập thêm thông tin mới.</p>
 
 <h2>16. Liên hệ</h2>
 <ul>
